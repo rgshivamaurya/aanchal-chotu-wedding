@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="lacquer" cx="36%" cy="25%" r="78%">
+      <stop stop-color="#c6305b"/>
+      <stop offset="1" stop-color="#781330"/>
+    </radialGradient>
+    <linearGradient id="gold" x2=".78" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff0bd"/>
+      <stop offset="1" stop-color="#dfab65"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30.9" fill="url(#lacquer)" stroke="#e8bd7f" stroke-width="1.3"/>
+  <circle cx="32" cy="32" r="27.7" fill="none" stroke="#e8bd7f" stroke-opacity=".56" stroke-width=".7"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.5 28.5q-1.2-4.6 2.1-8.3c3.3-3.6 8.8-5.2 12.5-1.8 2.1 1.9 2.8 5.8 1.4 8.8l-3.3 1.6-12.7-.3Z"/>
+    <path d="M16 25.2q7.9-.2 12.5-6M19.6 28.5q6-.9 10.9-5.1M24.1 17.1q.5-3.6 3.5-4.8M16.3 28.6v2.9a6.8 6.8 0 0 0 13.6 0v-4"/>
+    <path d="m19.3 37.4-.6 3.4c-4.5 1.4-7.7 4.6-8.9 8.2m16-11.3.6 3.3c2.4.7 4.1 1.8 5.6 3.1m-13.3-3.3 4.1 3.5 3.6-3.3m-3.6 3.3v5.5"/>
+    <path d="M33.2 43.4c1.9-4.3 1.1-9.6 1.9-14.5.8-5.5 3.6-9.3 8.2-9.3 5.3 0 8.3 4.6 8.9 10.6.5 4.8.2 8.1 2 12.9"/>
+    <path d="M36.8 31.3c2.7-.8 4.9-2.5 6.4-5.2 1.7 2.7 3.8 4.4 6.2 5.2-.2 4.1-2.6 7.3-6.2 7.3s-6-3.2-6.4-7.3Zm-2.1-.8q.8-6.4 8.6-10.5 7.1 4.2 8.8 10.5"/>
+    <path d="m39.9 38-.7 3.2c-4.4 1.7-7.2 4.3-8.2 8m15.2-11.2.8 3.2c3.5 1.4 6 3.2 7.5 6m-15.3-6 4 3.2 3.8-3.2"/>
+  </g>
+  <g fill="#f6d894">
+    <circle cx="43.2" cy="31" r=".95"/>
+    <path d="M35.3 13.4q.4 2.9 3.3 3.3-2.9.4-3.3 3.3-.4-2.9-3.3-3.3 2.9-.4 3.3-3.3Z"/>
+    <path d="M32 51.4c1.3 1.6 3.1 2.4 5 2.4-1.5 1.2-3.4 1.5-5 2.3-1.6-.8-3.5-1.1-5-2.3 1.9 0 3.7-.8 5-2.4Z"/>
+  </g>
+</svg>
