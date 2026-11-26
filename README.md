@@ -10,6 +10,8 @@
 
 कार्यक्रम, संपर्क और पते के लिए `index.html` संपादित करें। उलटी गिनती `wedding-time` के `datetime` में दिए गए भारतीय समय से चलती है।
 
+वेबसाइट पर [ढोल बाजा रे](https://pixabay.com/cs/music/indie-dhol-baja-re-bollywood-wedding-song-586529/) गीत RibhavAgrawal द्वारा है। ऑडियो Pixabay से स्ट्रीम होता है और इसका उपयोग [Pixabay Content License](https://pixabay.com/service/license-summary/) के तहत किया गया है।
+
 ## चित्र
 
 `assets/couple.jpg` मूल निमंत्रण से लिया गया है। `assets/mandap-cherry.jpg` के लिए नीचे दिए प्रॉम्प्ट के साथ बिल्ट-इन ImageGen का उपयोग किया गया।

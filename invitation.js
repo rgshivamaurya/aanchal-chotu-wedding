@@ -3,17 +3,12 @@
 const scene = document.querySelector('#scene');
 const entrance = document.querySelector('#entrance');
 const artwork = scene.querySelector('.mandap');
-const gate = scene.querySelector('.gate');
-const replayButton = document.querySelector('#replay-motion');
-const motionButton = document.querySelector('#toggle-motion');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const pointerPreference = window.matchMedia('(pointer: fine)');
 const canvas = document.querySelector('#petals');
 const context = canvas.getContext('2d');
 const canObserveVisibility = 'IntersectionObserver' in window;
-let manuallyPaused = false;
 let sceneInView = !canObserveVisibility;
-let entranceStarted = false;
 let frameId = null;
 let lastFrame = null;
 let elapsed = 0;
@@ -21,47 +16,17 @@ let width = 0;
 let height = 0;
 
 function motionAllowed() {
-  return !manuallyPaused && !motionPreference.matches;
-}
-
-function playEntrance() {
-  if (!motionAllowed()) return;
-  entranceStarted = true;
-  scene.classList.remove('gate-playing');
-  void scene.offsetWidth;
-  scene.classList.add('gate-playing');
+  return !motionPreference.matches;
 }
 
 function openWhenVisible() {
-  if (!entranceStarted && sceneInView && artwork.complete && artwork.naturalWidth) playEntrance();
+  if (motionAllowed() && sceneInView && artwork.complete && artwork.naturalWidth) {
+    scene.classList.add('gate-playing');
+  }
 }
 
-gate.addEventListener('animationend', (event) => {
-  if (event.animationName === 'open-gate') scene.classList.remove('gate-playing');
-});
-
-replayButton.addEventListener('click', () => {
-  if (manuallyPaused) {
-    manuallyPaused = false;
-    syncMotion();
-  }
-  playEntrance();
-});
-
-motionButton.addEventListener('click', () => {
-  manuallyPaused = !manuallyPaused;
-  syncMotion();
-});
-
 function syncMotion() {
-  const paused = !motionAllowed();
-  document.documentElement.classList.toggle('motion-paused', paused);
-  motionButton.closest('.scene-actions').hidden = motionPreference.matches;
-  const label = manuallyPaused ? 'एनिमेशन चलाएँ' : 'एनिमेशन रोकें';
-  motionButton.setAttribute('aria-label', label);
-  motionButton.title = label;
-  motionButton.querySelector('use').setAttribute('href', manuallyPaused ? '#play' : '#pause');
-  if (paused) {
+  if (!motionAllowed()) {
     scene.classList.remove('gate-playing');
     resetTilt();
   }
@@ -241,7 +206,7 @@ function startOnFirstClick(event) {
   if (event.isTrusted && music.paused && !event.composedPath().includes(musicToggle)) startMusic();
 }
 
-music.volume = .9;
+music.volume = .46;
 musicToggle.hidden = false;
 for (const event of ['play', 'pause', 'ended', 'error']) music.addEventListener(event, updateMusicToggle);
 music.addEventListener('playing', stopStartingOnClick, { once: true });
