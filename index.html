@@ -30,6 +30,7 @@
     <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="2.2"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol>
     <symbol id="replay" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8m-1-8V4m0 6h6"/></symbol>
+    <symbol id="music-note" viewBox="0 0 24 24"><path d="M9 17V6l11-2v11M9 9l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></symbol>
   </svg>
 
   <a class="skip-link" href="#nimantran">निमंत्रण पर जाएँ</a>
@@ -45,9 +46,14 @@
         <a href="#karyakram">कार्यक्रम</a>
         <a href="#sthal">विवाह स्थल</a>
       </nav>
-      <button class="button button-outline share-button" type="button" data-share hidden>
-        <svg class="icon" aria-hidden="true"><use href="#share"/></svg><span>साझा करें</span>
-      </button>
+      <div class="header-actions">
+        <button class="button button-outline music-button" id="music-toggle" type="button" aria-label="विवाह का संगीत" aria-pressed="false" title="संगीत चलाएँ" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#music-note"/></svg><span>संगीत</span>
+        </button>
+        <button class="button button-outline share-button" type="button" data-share hidden>
+          <svg class="icon" aria-hidden="true"><use href="#share"/></svg><span>साझा करें</span>
+        </button>
+      </div>
     </header>
   </div>
 
@@ -183,6 +189,7 @@
     <footer class="site-footer">
       <div class="wrap footer-content"><a class="brand" href="#top" aria-label="पृष्ठ के आरंभ पर जाएँ"><img class="brand-mark" src="assets/wedding-couple.svg" width="48" height="48" alt=""><span>आँचल संग छोटू</span></a><p>सप्रेम · उपाध्याय एवं पांडे परिवार</p><button class="button button-outline" type="button" data-share hidden><svg class="icon" aria-hidden="true"><use href="#share"/></svg>निमंत्रण साझा करें</button></div>
     </footer>
+    <audio id="wedding-music" src="assets/vivah-dhun.wav" preload="none" loop hidden></audio>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

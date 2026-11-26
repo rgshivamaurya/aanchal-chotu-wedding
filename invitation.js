@@ -216,6 +216,43 @@ function announce(message) {
   toastTimeout = window.setTimeout(() => { toast.textContent = ''; }, 4000);
 }
 
+const music = document.querySelector('#wedding-music');
+const musicToggle = document.querySelector('#music-toggle');
+
+function updateMusicToggle() {
+  const playing = !music.paused && !music.ended && !music.error;
+  musicToggle.setAttribute('aria-pressed', String(playing));
+  musicToggle.title = playing ? 'संगीत रोकें' : 'संगीत चलाएँ';
+}
+
+function stopStartingOnClick() {
+  document.removeEventListener('click', startOnFirstClick, true);
+}
+
+function startMusic(requestedByButton = false) {
+  music.play().catch((error) => {
+    if (error.name === 'AbortError') return;
+    if (error.name !== 'NotAllowedError') stopStartingOnClick();
+    if (requestedByButton) announce('संगीत अभी नहीं चल सका। फिर से कोशिश करें।');
+  });
+}
+
+function startOnFirstClick(event) {
+  if (event.isTrusted && music.paused && !event.composedPath().includes(musicToggle)) startMusic();
+}
+
+music.volume = .9;
+musicToggle.hidden = false;
+for (const event of ['play', 'pause', 'ended', 'error']) music.addEventListener(event, updateMusicToggle);
+music.addEventListener('playing', stopStartingOnClick, { once: true });
+musicToggle.addEventListener('click', () => {
+  stopStartingOnClick();
+  if (music.paused) startMusic(true);
+  else music.pause();
+});
+document.addEventListener('click', startOnFirstClick, true);
+startMusic();
+
 async function copyText(text) {
   if (navigator.clipboard?.writeText) {
     try {

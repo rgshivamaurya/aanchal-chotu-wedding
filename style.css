@@ -47,6 +47,8 @@ p, address { text-wrap: pretty; }
 .site-header nav { display: flex; gap: clamp(1.4rem, 3.2vw, 3rem); font-size: .92rem; color: var(--ivory-muted); }
 .site-header nav a { padding: .7rem .1rem .5rem; transition: color .2s; }
 .site-header nav a:hover, .brand:hover { color: var(--gold-bright); }
+.header-actions { display: flex; align-items: center; gap: .55rem; }
+.music-button[aria-pressed='true'] { color: var(--cherry-deep); background: var(--gold-bright); border-color: var(--gold-bright); }
 .button { display: inline-flex; justify-content: center; align-items: center; gap: .62rem; min-height: 48px; padding: .55rem 1.22rem; border: 1px solid transparent; border-radius: 6px; font-size: .91rem; font-weight: 600; line-height: 1.5; transition: background-color .22s, color .22s, border-color .22s, transform .22s, box-shadow .22s; }
 .button:hover { transform: translateY(-2px); }
 .button-outline { border-color: #f2d5a47a; color: var(--gold-bright); background: #48102436; }
@@ -247,11 +249,17 @@ p, address { text-wrap: pretty; }
   .person { max-width: 26ch; width: 100%; justify-self: center; padding: .9rem 0; }
   .groom { border-top: 1px solid #a7194340; }
   .share-button { padding-inline: .9rem; }
+  .header-actions { gap: .4rem; }
+  .music-button { min-width: 44px; padding-inline: .8rem; }
+  .music-button span { display: none; }
 }
 @media (max-width: 345px) {
   .hero h1 { font-size: 3.05rem; }
   .hero-meta { column-gap: .7rem; }
   .blessing { font-size: .95rem; }
+  .site-header .brand { gap: .5rem; }
+  .site-header .brand-mark { width: 40px; height: 40px; }
+  .share-button { padding-inline: .7rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
